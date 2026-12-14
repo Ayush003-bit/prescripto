@@ -1,7 +1,6 @@
 
- # Stage 1: Build React Application
-
-FROM node:22-alpine AS build
+ # Use Node.js image
+FROM node:22-alpine
 
 # Set working directory
 WORKDIR /app
@@ -9,25 +8,14 @@ WORKDIR /app
 # Copy package files
 COPY package*.json ./
 
-# Install dependencies
-RUN npm ci
+# Install production dependencies
+RUN npm ci --omit=dev
 
 # Copy application source code
 COPY . .
 
-# Build React application
-RUN npm run build
+# Expose backend port
+EXPOSE 4000
 
-
-# Stage 2: Serve Application Using Nginx
-
-FROM nginx:alpine
-
-# Copy production build files to Nginx
-COPY --from=build /app/dist /usr/share/nginx/html
-
-# Expose port 80
-EXPOSE 80
-
-# Start Nginx
-CMD ["nginx", "-g", "daemon off;"]
+# Start backend application
+CMD ["npm", "start"]
