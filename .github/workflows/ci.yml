@@ -45,7 +45,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/Prescripto-Frontend-master:latest
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/prescripto-Frontend-master:latest
 
   backend:
     runs-on: ubuntu-latest
