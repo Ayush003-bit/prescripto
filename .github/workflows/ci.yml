@@ -84,3 +84,25 @@ jobs:
           tags: ${{ vars.DOCKERHUB_USERNAME }}/prescripto-backend-master:latest
 
   #admin:
+
+  admin:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout the code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js linter
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: admin/package-lock.json
+
+      - name: Install Linters
+        run: npm install
+        working-directory: admin
+
+      - name: Run Linters
+        run: npm run lint
+        working-directory: admin
