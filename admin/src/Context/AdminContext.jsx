@@ -45,7 +45,7 @@ import {toast} from 'react-toastify'
            }
        }
 
-       const getAllAppointments = async(req, res) => {
+       const getAllAppointments = async() => {
              try {
 
                  const {data} = await axios.get( backendUrl + '/api/admin/appointments', {headers: {aToken}})
@@ -80,7 +80,7 @@ import {toast} from 'react-toastify'
        }
 
 
-       const getDashData = async(req, res) => {
+       const getDashData = async() => {
               try {
                
                   const {data} = await axios.get(backendUrl + '/api/admin/dashboard', {headers: {aToken}});
